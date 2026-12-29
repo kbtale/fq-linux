@@ -1,0 +1,6 @@
+/build/
+/dist/
+/.linux-anything/
+*.labundle
+!/verification/win64.labundle
+__pycache__/

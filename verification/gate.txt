@@ -1,0 +1,13 @@
+matched native | 10 cases
+win64 (windows x86_64) -> linux x86_64 | 10 matched, 0 failed
+10 of 10 capabilities verified | 0 missing contracts | 10 of 10 cases verified
+  "clocks" | "verified" | 1 cases
+  "dates" | "verified" | 1 cases
+  "errors" | "verified" | 1 cases
+  "filesystem" | "verified" | 1 cases
+  "locale" | "verified" | 1 cases
+  "matching" | "verified" | 1 cases
+  "output" | "verified" | 1 cases
+  "runtime" | "verified" | 1 cases
+  "tree" | "verified" | 1 cases
+  "unicode" | "verified" | 1 cases

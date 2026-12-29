@@ -1,0 +1,32 @@
+id = "output"
+capability = "output"
+observers = ["process", "filesystem"]
+
+[files]
+"Notes.txt" = "hello\r\nworld\n"
+"empty.txt" = ""
+
+[[steps]]
+run = ["fq", "notes", "--preview", "1"]
+expect_exit = 0
+expect_stdout = "Notes.txt\n  hello\n  [...]\n\n"
+
+[[steps]]
+run = ["fq", "empty", "--preview"]
+expect_exit = 0
+expect_stdout = "empty.txt\n  [empty file]\n\n"
+
+[[steps]]
+run = ["fq", "notes", "--out", "result.log"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "result", "--preview"]
+expect_exit = 0
+expect_stdout = "result.log\n  Notes.txt\n\n"
+
+[[steps]]
+run = ["fq", "absent", "--json"]
+expect_exit = 0
+expect_stdout = "{\n  \"type\": \"search\",\n  \"version\": \"0.9.0\",\n  \"count\": 0,\n  \"results\": [\n  ]\n}\n"

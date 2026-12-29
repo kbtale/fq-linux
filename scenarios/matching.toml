@@ -1,0 +1,53 @@
+id = "matching"
+capability = "matching"
+observers = ["process", "filesystem"]
+
+[files]
+"Report 2025.PDF" = "12345"
+"old.txt" = "ab"
+"2026-jan.csv" = "x"
+
+[[steps]]
+run = ["fq", "report"]
+expect_exit = 0
+expect_stdout = "Report 2025.PDF\n"
+
+[[steps]]
+run = ["fq", "report", "--case"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "*.{doc,pdf}", "--glob"]
+expect_exit = 0
+expect_stdout = "Report 2025.PDF\n"
+
+[[steps]]
+run = ["fq", "^\\d{4}-(jan|feb)\\.csv$", "-r"]
+expect_exit = 0
+expect_stdout = "2026-jan.csv\n"
+
+[[steps]]
+run = ["fq", "--ext", ".TXT, bmp"]
+expect_exit = 0
+expect_stdout = "old.txt\n"
+
+[[steps]]
+run = ["fq", "--type", "archive"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "--size", "+2", "--max", "5"]
+expect_exit = 0
+expect_stdout = "Report 2025.PDF\n"
+
+[[steps]]
+run = ["fq", "--size", "2"]
+expect_exit = 0
+expect_stdout = "old.txt\n"
+
+[[steps]]
+run = ["fq", "--min", "1KiB"]
+expect_exit = 0
+expect_stdout = ""

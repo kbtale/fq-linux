@@ -1,0 +1,55 @@
+id = "tree"
+capability = "tree"
+observers = ["process", "filesystem"]
+
+[files]
+"src/main.c" = "x"
+"src/sub/header.h" = "x"
+"build/tmp.o" = "x"
+".hidden" = "x"
+"a.jpg" = "x"
+
+[[steps]]
+run = ["fq", "--folders-only", "-d", "0", "sr"]
+expect_exit = 0
+expect_stdout = "src\n"
+
+[[steps]]
+run = ["fq", "--folders-only", "^build$", "-r", "--max-depth", "0"]
+expect_exit = 0
+expect_stdout = "build\n"
+
+[[steps]]
+run = ["fq", "--ext", "o"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "main", "-d", "0"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "header", "-d", "1"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "hidden"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "hidden", "-H"]
+expect_exit = 0
+expect_stdout = ".hidden\n"
+
+[[steps]]
+run = ["fq", "--type", "image", "-j", "4"]
+expect_exit = 0
+expect_stdout = "a.jpg\n"
+
+[[steps]]
+run = ["fq", "--folders-only", "--color", "always", "sr"]
+expect_exit = 0
+expect_stdout = "\u001b[1;34msrc\u001b[0m\n"

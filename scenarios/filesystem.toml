@@ -1,0 +1,22 @@
+id = "filesystem"
+capability = "filesystem"
+observers = ["process", "filesystem"]
+
+[files]
+"résumé 2026.txt" = "first\r\nsecond\r\n"
+"saved results.log" = "stale data that should be replaced completely"
+
+[[steps]]
+run = ["fq", "--ext", "txt", "--out", "saved results.log"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "saved", "--preview", "2"]
+expect_exit = 0
+expect_stdout = "saved results.log\n  résumé 2026.txt\n\n"
+
+[[steps]]
+run = ["fq", "RÉSUMÉ", "--preview", "2"]
+expect_exit = 0
+expect_stdout = "résumé 2026.txt\n  first\n  second\n\n"

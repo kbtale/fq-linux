@@ -1,0 +1,12 @@
+failed case-sensitive | 10 cases
+win64 (windows x86_64) -> linux x86_64 | 5 matched, 5 failed
+  filesystem step 3 | stdout: expected "résumé 2026.txt\n  first\n  second\n\n", observed ""
+  locale step 1 | stdout: expected "Écran.png\n  Type: Image, Size: 1.5 KB\n\n", observed ""
+  matching step 1 | stdout: expected "Report 2025.PDF\n", observed ""
+  matching step 3 | stdout: expected "Report 2025.PDF\n", observed ""
+  output step 1 | stdout: expected "Notes.txt\n  hello\n  [...]\n\n", observed ""
+  output step 3 | filesystem/result.log: expected a9e92a576b08a6a25d4bf24272a953cab904aa1100c2796d31228355407cd6c3, observed e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  output step 4 | stdout: expected "result.log\n  Notes.txt\n\n", observed "result.log\n  [empty file]\n\n"
+  output step 4 | filesystem/result.log: expected a9e92a576b08a6a25d4bf24272a953cab904aa1100c2796d31228355407cd6c3, observed e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  output step 5 | filesystem/result.log: expected a9e92a576b08a6a25d4bf24272a953cab904aa1100c2796d31228355407cd6c3, observed e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  unicode step 1 | stdout: expected "café.MD\n", observed ""

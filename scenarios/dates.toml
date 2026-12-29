@@ -1,0 +1,26 @@
+id = "dates"
+capability = "dates"
+observers = ["process", "filesystem"]
+
+[files]
+"a.md" = "x"
+
+[[steps]]
+run = ["fq", "--before", "2000-01-01"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "--after", "2001-01-01"]
+expect_exit = 0
+expect_stdout = "a.md\n"
+
+[[steps]]
+run = ["fq", "--created-before", "2000-01-01"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "--created-after", "2000-01-01"]
+expect_exit = 0
+expect_stdout = "a.md\n"

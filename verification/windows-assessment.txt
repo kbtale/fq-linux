@@ -1,0 +1,31 @@
+11 sources | 1 targets | 29 findings | 0 declared dependency blockers | 7 warnings
+  root [Make] Makefile (8 sources)
+
+Preserve core logic and adapt platform boundaries
+
+runtime (win.errors) | semantic adaptation | 2 active
+  walk.c:355 in read_by_handle uses GetLastError
+  Capture the error at the failing call. Test mapping to the public error after cleanup has run.
+
+filesystem (win.files) | semantic adaptation | 11 active
+  main.c:75 in say uses WriteFile
+  Check path casing, share modes, creation flags and Unicode before selecting openat or a portable file API.
+
+SDK (win.headers) | build-only | 1 active
+  test/bench.c:9 in <file> uses windows.h
+  Check whether the translation unit can exclude Windows SDK headers on Linux.
+
+processes (win.process) | semantic adaptation | 5 active
+  test/bench.c:76 in wmain uses CreateProcessW
+  Pass argv explicitly to posix_spawn. Verify quoting, inherited handles and child reaping.
+
+clocks (win.timer) | semantic adaptation | 9 active
+  main.c:465 in wmain uses QueryPerformanceCounter
+warning: Makefile: only literal source paths resolved
+warning: build.bat: inventory only for Batch
+warning: fq.h:<file>:windows.h#1: unresolved build condition
+warning: main.c: syntax recovery used; some references may be missing
+warning: out.c: ambiguous callers for fq_err
+  Choose a Linux clock for each time domain. Verify deadlines across wall-clock changes and suspend.
+warning: out.c: syntax recovery used; some references may be missing
+warning: walk.c: syntax recovery used; some references may be missing

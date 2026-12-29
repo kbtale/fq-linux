@@ -1,0 +1,25 @@
+id = "runtime"
+capability = "runtime"
+observers = ["process", "filesystem"]
+
+[files]
+"locked.txt" = "regular file"
+"empty/doc.md" = "entry"
+
+[[steps]]
+run = ["fq", "item", "locked.txt"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "item", "missing path"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "doc", "--out", "empty"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "locked"]
+expect_exit = 0
+expect_stdout = "locked.txt\n"
+expect_stderr = ""

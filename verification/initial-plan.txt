@@ -1,0 +1,13 @@
+0 of 11 tasks verified
+  ready          clocks
+  ready          dates
+  ready          errors
+  ready          filesystem
+  ready          matching
+  ready          output
+  ready          processes
+  ready          runtime
+  ready          sdk
+  ready          tree
+  ready          unicode
+Next task: clocks

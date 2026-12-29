@@ -1,0 +1,21 @@
+id = "clocks"
+capability = "clocks"
+observers = ["process", "filesystem"]
+
+[files]
+"within.txt" = "ok"
+
+[[steps]]
+run = ["fq", "--timeout", "20000", "--after", "2000-02-29", "--before", "2100-01-01"]
+expect_exit = 0
+expect_stdout = "within.txt\n"
+expect_stderr = ""
+
+[[steps]]
+run = ["fq", "--timeout", "4294967295"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "--quiet", "--timeout", "0", "--created-before", "2100-01-01"]
+expect_exit = 0
+expect_stdout = "within.txt\n"

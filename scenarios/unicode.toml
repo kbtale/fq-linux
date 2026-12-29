@@ -1,0 +1,38 @@
+id = "unicode"
+capability = "unicode"
+observers = ["process", "filesystem"]
+
+[files]
+"café.MD" = "é"
+"日本語.txt" = "hello"
+"rocket🚀.txt" = "launch"
+
+[[steps]]
+run = ["fq", "CAFÉ"]
+expect_exit = 0
+expect_stdout = "café.MD\n"
+
+[[steps]]
+run = ["fq", "CAFÉ", "--case"]
+expect_exit = 0
+expect_stdout = ""
+
+[[steps]]
+run = ["fq", "日本"]
+expect_exit = 0
+expect_stdout = "日本語.txt\n"
+
+[[steps]]
+run = ["fq", "🚀"]
+expect_exit = 0
+expect_stdout = "rocket🚀.txt\n"
+
+[[steps]]
+run = ["fq", "rocket??.txt", "-g"]
+expect_exit = 0
+expect_stdout = "rocket🚀.txt\n"
+
+[[steps]]
+run = ["fq", "café", "--size", "2"]
+expect_exit = 0
+expect_stdout = "café.MD\n"

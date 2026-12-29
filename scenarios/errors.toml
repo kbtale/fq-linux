@@ -1,0 +1,51 @@
+id = "errors"
+capability = "errors"
+observers = ["process", "filesystem"]
+
+[files]
+"data.txt" = "x"
+
+[[steps]]
+run = ["fq", "--version"]
+expect_exit = 0
+expect_stdout = "fq 0.9.0\n"
+
+[[steps]]
+run = ["fq", "--bogus"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "--min", "3M", "--max", "2M"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "--after", "2025-02-29"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "(", "-r"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "-g", "-r", "x"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "x", "missing"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "x", "data.txt"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "--out", "missing/out.txt"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "--threads", "257"]
+expect_exit = 1
+
+[[steps]]
+run = ["fq", "--type", "bad"]
+expect_exit = 1

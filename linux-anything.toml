@@ -1,0 +1,7 @@
+[profiles.original]
+tool = "fq"
+program = "./build/fq.exe"
+
+[profiles.linux]
+tool = "fq"
+program = "./build/fq"
